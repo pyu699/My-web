@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Propose Day 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+ height:100vh;overflow:hidden;
+ background:linear-gradient(135deg,#ff5fa2,#7b2ff7);
+ color:white;
+}
+
+/* Floating hearts */
+.heart{
+ position:absolute;font-size:20px;opacity:.6;
+ animation:float 6s linear infinite;
+}
+@keyframes float{
+ 0%{transform:translateY(100vh);opacity:0}
+ 50%{opacity:1}
+ 100%{transform:translateY(-120vh);opacity:0}
+}
+
+/* Screen */
+.screen{
+ width:100%;height:100%;
+ display:flex;justify-content:center;align-items:center;
+ flex-direction:column;text-align:center;
+}
+
+/* Card */
+.card{
+ background:rgba(255,255,255,.15);
+ backdrop-filter:blur(12px);
+ padding:30px;border-radius:20px;
+ box-shadow:0 0 40px rgba(255,0,120,.6);
+ width:90%;max-width:380px;
+}
+
+/* Buttons */
+button{
+ padding:12px 28px;border:none;
+ border-radius:30px;font-size:16px;
+ cursor:pointer;margin:10px;
+}
+.yes{background:#ff2e79;color:white}
+.no{background:#ccc;color:#333;position:absolute}
+
+/* Popup */
+.popup{
+ position:fixed;inset:0;
+ background:rgba(0,0,0,.6);
+ display:none;justify-content:center;align-items:center;
+ z-index:10;
+}
+.popupBox{
+ background:white;color:#333;
+ padding:25px;border-radius:15px;
+ max-width:360px;
+}
+
+/* Meter */
+.meter{
+ width:40px;height:220px;
+ border:3px solid white;border-radius:20px;
+ overflow:hidden;margin:auto;
+}
+.meterFill{
+ width:100%;height:0%;
+ background:linear-gradient(#ff2e79,#ff9a9e);
+ transition:.1s;
+}
+.shake{animation:shake .4s 3}
+@keyframes shake{
+ 0%{transform:translateX(0)}
+ 25%{transform:translateX(-5px)}
+ 50%{transform:translateX(5px)}
+ 75%{transform:translateX(-5px)}
+ 100%{transform:translateX(0)}
+}
+
+/* Big Heart Proposal */
+.bigHeart{
+ font-size:260px;
+ line-height:1;
+ position:relative;
+ color:red;
+}
+.heartText{
+ position:absolute;
+ top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:75%;
+ font-size:14px;
+ color:white;
+}
+
+/* Celebration */
+.pulse{animation:pulse 1s infinite}
+@keyframes pulse{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.2)}
+ 100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<25;i++){
+ let h=document.createElement("div");
+ h.className="heart";h.innerHTML="💖";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="screen" id="p1">
+ <div class="card">
+  <h2>Would you like to measure your love<br>for Pritam, dear Anwesha? 💖</h2>
+  <button class="yes" onclick="waitPage()">YES</button>
+  <button class="no" id="no1">NO</button>
+ </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="p2" style="display:none">
+ <h2>Wait for 10 seconds for your love meter<br>to measure your love for Pritam 💕</h2>
+</div>
+
+<!-- PAGE 3 -->
+<div class="popup" id="meterPop">
+ <div class="popupBox">
+  <p>Your love is being measured for Pritam<br>(Under process – 5 seconds)</p>
+  <div class="meter" id="meter">
+   <div class="meterFill" id="fill"></div>
+  </div>
+ </div>
+</div>
+
+<!-- RESULT -->
+<div class="popup" id="resultPop">
+ <div class="popupBox">
+  <p>
+   Oh no! The meter blasted 💥<br>
+   Your love for Pritam is so infinite
+   that this meter couldn’t measure it 💖
+  </p>
+  <button onclick="openMail()">Next ➜</button>
+ </div>
+</div>
+
+<!-- MAIL -->
+<div class="screen" id="mail" style="display:none">
+ <div class="card" onclick="openProposal()">
+  💌 Love email is sent by Pritam<br>
+  For dear Anwesha<br>
+  <small>Click to open</small>
+ </div>
+</div>
+
+<!-- PROPOSAL (UPDATED) -->
+<div class="screen" id="proposal" style="display:none">
+ <h1 style="font-size:38px;margin-bottom:10px">Happy Propose Day</h1>
+
+ <div class="bigHeart">❤️
+  <div class="heartText">
+   <b>Will you be mine forever?</b><br><br>
+   I love you so much.<br><br>
+
+   Will you stay with me always?<br>
+   I will fight the whole world for you.<br><br>
+
+   You are the beginning of my life.<br>
+   You are my first thought of the day.<br>
+   Wherever I go, every thought is you.<br>
+   Before I sleep, my last thought is you.<br><br>
+
+   Will you be mine?<br>
+   I love you so much ❤️
+  </div>
+ </div>
+
+ <div style="margin-top:20px">
+  <button class="yes" onclick="celebrate()">YES</button>
+  <button class="no" id="no2">NO</button>
+ </div>
+</div>
+
+<!-- CONGRATS -->
+<div class="popup" id="celebratePop">
+ <div class="popupBox">
+  <h2>Congratulations 🎉</h2>
+  <p>
+   Have a nice day, just like you 💖<br><br>
+   Do tell me how you liked this gift,
+   how you liked this website gift.
+  </p>
+  <button onclick="endPage()">Next</button>
+ </div>
+</div>
+
+<!-- END -->
+<div class="screen" id="end" style="display:none">
+ <h1>💖</h1>
+</div>
+
+<script>
+/* NO button escape */
+function escape(btn){
+ btn.onmouseover=()=>{
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+ };
+}
+escape(no1);escape(no2);
+
+/* Flow */
+function waitPage(){
+ p1.style.display="none";
+ p2.style.display="flex";
+ setTimeout(()=>{
+  p2.style.display="none";
+  meterPop.style.display="flex";
+  let i=0;
+  let t=setInterval(()=>{
+   i++;fill.style.height=i+"%";
+   if(i==100){
+    clearInterval(t);
+    meter.classList.add("shake");
+    setTimeout(()=>{
+     meterPop.style.display="none";
+     resultPop.style.display="flex";
+    },800);
+   }
+  },50);
+ },10000);
+}
+function openMail(){
+ resultPop.style.display="none";
+ mail.style.display="flex";
+}
+function openProposal(){
+ mail.style.display="none";
+ proposal.style.display="flex";
+}
+function celebrate(){
+ proposal.style.display="none";
+ celebratePop.style.display="flex";
+}
+function endPage(){
+ celebratePop.style.display="none";
+ end.style.display="flex";
+}
+</script>
+
+</body>
+</html>
